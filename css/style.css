@@ -81,7 +81,8 @@ section[id], footer[id] { scroll-margin-top: 48px; }
 
 /* Encabezado */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-block: 24px; }
-.brand { font: 700 17px var(--display); }
+.brand { min-height: 44px; display: flex; align-items: center; font: 500 1.15rem 'JetBrains Mono', ui-monospace, monospace; }
+.brand:hover { text-decoration: none; }
 .menu { display: flex; gap: 24px; font-size: 15px; }
 .menu a, .site-footer nav a { min-height: 44px; display: flex; align-items: center; }
 .themes { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--panel); }
