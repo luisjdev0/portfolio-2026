@@ -1,15 +1,15 @@
 # Portfolio 2026 — Jose Luis Ortiz Sánchez
 
-Sitio personal / portfolio de Jose Luis Ortiz Sánchez, Fullstack Developer especializado en PHP/Laravel, Node.js, React y Flutter.
+Sitio personal / portfolio de Jose Luis Ortiz Sánchez, desarrollador fullstack con foco en backend.
 
-Pensado como reemplazo estático de [luisjdev.com](https://luisjdev.com) (aún no desplegado).
+En vivo en [portfolio.luisjdev.com](https://portfolio.luisjdev.com).
 
 ## Stack
 
 Sitio 100% estático, sin frameworks ni build step:
 
 - HTML5
-- CSS3 (variables, grid/flexbox, animaciones on-scroll con `IntersectionObserver`)
+- CSS3 (variables, grid/flexbox, tema claro y oscuro)
 - JavaScript vanilla
 
 ## Estructura
@@ -18,23 +18,28 @@ Sitio 100% estático, sin frameworks ni build step:
 .
 ├── index.html            # Contenido y estructura de todas las secciones
 ├── css/
-│   └── style.css         # Estilos, tema oscuro y responsive
+│   └── style.css         # Estilos, temas y responsive
 ├── js/
-│   └── main.js           # Menú móvil, scroll-spy y animaciones on-scroll
+│   └── main.js           # Selector de tema y eje de la gráfica de experiencia
 └── assets/
     ├── favicon.svg
+    ├── img/              # Logos de Sundry Apps y Cerebro
     ├── Jose_Luis_Ortiz_CV.pdf   # CV descargable desde el sitio
     └── cv-source.html           # Fuente HTML del CV (se convierte a PDF)
 ```
 
 ## Secciones
 
-- **Hero** — presentación, disponibilidad y enlaces de contacto
-- **Sobre mí** — resumen profesional y stats
-- **Experiencia** — timeline de experiencia laboral y educación
-- **Tecnologías** — stack agrupado por categoría (frontend, backend, bases de datos, IA, devops)
-- **Proyectos** — trabajo destacado con enlaces a Google Play / repositorios
+- **Portada** — presentación, CV y en qué trabajo ahora
+- **Sobre mí** — resumen profesional y fortalezas
+- **Experiencia** — barras por año (los trabajos simultáneos van en azul) y línea de tiempo
+- **Tecnologías** — agrupadas por área
+- **Proyectos** — Sundry Apps y Cerebro
 - **Contacto** — email, LinkedIn y GitHub
+
+## Tema
+
+Por defecto sigue el del sistema. El selector guarda la elección (`claro`, `sistema` u `oscuro`) en `localStorage`. Los colores son variables al inicio de `css/style.css`. Al cambiar el CSS o el JS, sube el número de `?v=` en `index.html` para evitar copias en caché.
 
 ## Desarrollo local
 

@@ -1,22 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="sistema">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jose Luis Ortiz · Fullstack Developer</title>
-<meta name="description" content="Jose Luis Ortiz Sánchez — Desarrollador Fullstack especializado en PHP/Laravel, Node.js, React y Flutter. Más de 4 años creando aplicaciones web y móviles para clientes en América y Europa. Disponible para trabajo remoto.">
-<meta name="theme-color" content="#0a0e17">
+<title>Jose Luis Ortiz · Desarrollador Fullstack</title>
+<meta name="description" content="Jose Luis Ortiz, desarrollador fullstack con foco en backend. Laravel, NestJS, React y Flutter. Más de cuatro años llevando plataformas web y móviles de la idea a producción.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1627" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://portfolio.luisjdev.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jose Luis Ortiz · Fullstack Developer">
-<meta property="og:description" content="Desarrollador Fullstack especializado en PHP/Laravel, Node.js, React y Flutter. Disponible para trabajo remoto internacional.">
-<meta property="og:url" content="https://luisjdev.com">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Jose Luis Ortiz · Desarrollador Fullstack">
+<meta property="og:description" content="Desarrollador fullstack con foco en backend. De la idea a producción.">
+<meta property="og:url" content="https://portfolio.luisjdev.com/">
+
+<!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+<script>
+  try {
+    var t = localStorage.getItem('tema');
+    if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+<script src="js/main.js?v=2" defer></script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5R2L5QCTZ"></script>
@@ -31,385 +43,182 @@
 
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<div class="noise-overlay" aria-hidden="true"></div>
-
-<header class="site-header" id="site-header">
-  <div class="container header-inner">
-    <a href="#top" class="logo" aria-label="Jose Luis Ortiz — inicio">
-      <span class="logo-mark">&lt;JL/&gt;</span>
-    </a>
-
-    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-      <ul>
-        <li><a href="#about" class="nav-link">Sobre mí</a></li>
-        <li><a href="#experience" class="nav-link">Experiencia</a></li>
-        <li><a href="#skills" class="nav-link">Tecnologías</a></li>
-        <li><a href="#projects" class="nav-link">Proyectos</a></li>
-        <li><a href="#contact" class="nav-link">Contacto</a></li>
-      </ul>
-    </nav>
-
-    <div class="header-actions">
-      <a href="assets/Jose_Luis_Ortiz_CV.pdf" class="btn btn-ghost" download>Descargar CV</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<header class="container site-header">
+  <a class="brand" href="./">Jose Luis Ortiz</a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="themes" role="group" aria-label="Tema" hidden>
+    <button type="button" data-set-theme="claro" aria-pressed="false" aria-label="Tema claro" title="Tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" data-set-theme="sistema" aria-pressed="true" aria-label="Tema del sistema" title="Tema del sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    <button type="button" data-set-theme="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Tema oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="glow glow-1"></div>
-      <div class="glow glow-2"></div>
-      <div class="grid-pattern"></div>
-    </div>
-
-    <div class="container hero-inner">
-      <p class="hero-eyebrow reveal">
-        <span class="status-dot" aria-hidden="true"></span>
-        Disponible para trabajo remoto internacional
-      </p>
-
-      <h1 class="hero-title reveal">
-        Hola, soy <span class="text-gradient">Jose Luis Ortiz</span><br>
-        Desarrollador Fullstack
-      </h1>
-
-      <p class="hero-subtitle reveal">
-        Construyo aplicaciones web y móviles escalables con
-        <strong>PHP/Laravel</strong>, <strong>Node.js</strong>, <strong>React</strong> y <strong>Flutter</strong>.
-        Más de 4 años de experiencia entregando software en producción para clientes de
-        Colombia, Estados Unidos, Ecuador, España y otros países de Latinoamérica.
-      </p>
-
-      <div class="hero-cta reveal">
-        <a href="#projects" class="btn btn-primary">Ver proyectos</a>
-        <a href="#contact" class="btn btn-outline">Contáctame</a>
-      </div>
-
-      <div class="hero-socials reveal">
-        <a href="https://github.com/luisjdev0" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.83-1.34-3.83-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.13 1.17a10.8 10.8 0 0 1 5.7 0c2.17-1.48 3.13-1.17 3.13-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.06.77 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A11.26 11.26 0 0 0 23.25 11.75C23.25 5.48 18.27.5 12 .5z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/jose-luis-ortiz-sanchez-33a4a8215/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        </a>
-        <a href="mailto:contacto@luisjdev.com" aria-label="Email" class="social-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
-        </a>
+  <section class="container hero">
+    <div class="hero-text">
+      <h1>De la idea<br><span>a producción.</span></h1>
+      <p>Soy desarrollador fullstack con foco en backend. Diseño la arquitectura, construyo el producto y respondo por él cuando ya hay gente usándolo.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#experiencia">Ver experiencia</a>
+        <a class="btn" href="assets/Jose_Luis_Ortiz_CV.pdf" download>Descargar CV</a>
       </div>
     </div>
-
-    <a href="#about" class="scroll-cue" aria-label="Desplazarse hacia abajo">
-      <span></span>
-    </a>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <p class="section-kicker reveal">01 · Sobre mí</p>
-      <h2 class="section-title reveal">Construyo software que funciona, escala y se entrega a tiempo</h2>
-
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            Soy Ingeniero de Sistemas (en curso) y desarrollador Fullstack con sede en
-            Bogotá, Colombia. Durante los últimos 4+ años he diseñado, desarrollado y
-            mantenido plataformas web y móviles para instituciones educativas,
-            negocios en Estados Unidos y clientes freelance en más de siete países.
-          </p>
-          <p>
-            Me especializo en <strong>PHP (Laravel)</strong>, <strong>Node.js</strong>,
-            <strong>React</strong> y <strong>Flutter</strong>, con experiencia sólida en
-            arquitectura backend, diseño de APIs REST, bases de datos relacionales y no
-            relacionales, y despliegue en entornos Linux y la nube. Trabajo tanto en
-            equipos ágiles (Scrum) como de forma independiente gestionando el ciclo
-            completo de un proyecto: análisis, desarrollo, despliegue y soporte.
-          </p>
-          <p>
-            Actualmente disponible para trabajo remoto internacional como contractor.
-          </p>
-
-          <div class="about-stats">
-            <div class="stat">
-              <span class="stat-number">+4</span>
-              <span class="stat-label">Años de experiencia</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">+7</span>
-              <span class="stat-label">Países atendidos</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">5★</span>
-              <span class="stat-label">Valoración freelance</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-card reveal">
-          <div class="terminal-card">
-            <div class="terminal-bar">
-              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
-              <span class="terminal-title">jose_luis.json</span>
-            </div>
-            <pre class="terminal-body"><code><span class="tok-brace">{</span>
-  <span class="tok-key">"name"</span>: <span class="tok-str">"Jose Luis Ortiz Sánchez"</span>,
-  <span class="tok-key">"role"</span>: <span class="tok-str">"Fullstack Developer"</span>,
-  <span class="tok-key">"location"</span>: <span class="tok-str">"Bogotá, Colombia"</span>,
-  <span class="tok-key">"stack"</span>: <span class="tok-punc">[</span><span class="tok-str">"PHP"</span>, <span class="tok-str">"Laravel"</span>, <span class="tok-str">"Node.js"</span>, <span class="tok-str">"React"</span>, <span class="tok-str">"Flutter"</span><span class="tok-punc">]</span>,
-  <span class="tok-key">"remote"</span>: <span class="tok-bool">true</span>,
-  <span class="tok-key">"availability"</span>: <span class="tok-str">"open to contracts"</span>
-<span class="tok-brace">}</span></code></pre>
-          </div>
-        </div>
+    <div class="now">
+      <h2>Ahora mismo</h2>
+      <div class="now-item">
+        <span class="tile tile-code" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        <p><strong>Backend en Innovasoft</strong>Laravel y NestJS</p>
+      </div>
+      <div class="now-item">
+        <img class="tile tile-sundry" src="assets/img/sundry.svg" alt="" width="44" height="44">
+        <p><strong>Sundry Apps</strong>Mi estudio de apps Android</p>
+      </div>
+      <div class="now-item">
+        <img class="tile tile-cerebro" src="assets/img/cerebro.svg" alt="" width="44" height="44">
+        <p><strong>Cerebro</strong>Memoria para IA</p>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section section-alt" id="experience">
-    <div class="container">
-      <p class="section-kicker reveal">02 · Experiencia</p>
-      <h2 class="section-title reveal">Educación &amp; trayectoria profesional</h2>
-
-      <div class="timeline">
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Feb 2026 — Actualidad</span>
-            <h3>Desarrollador Backend</h3>
-            <p class="timeline-org">Innovasoft Colombia · Jornada completa · Presencial, Bogotá</p>
-            <p>Desarrollo backend enfocado en Laravel y NestJS: diseño de APIs, lógica de negocio y mantenimiento de servicios en producción dentro del equipo de ingeniería.</p>
-            <div class="tag-list">
-              <span class="tag">Laravel</span><span class="tag">NestJS</span><span class="tag">PHP</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Nov 2024 — Presente</span>
-            <h3>Fullstack Developer · Freelancer</h3>
-            <p class="timeline-org">Contractor independiente · Remoto internacional</p>
-            <p>Desarrollo de aplicaciones web y móviles desde cero, gestionando el ciclo completo del proyecto: análisis, desarrollo, despliegue y soporte. Comunicación directa con clientes en Ecuador, Perú, Puerto Rico, República Dominicana, Chile, Argentina y España, con valoraciones de 5 estrellas.</p>
-            <div class="tag-list">
-              <span class="tag">Flutter</span><span class="tag">React</span><span class="tag">Next.js</span>
-              <span class="tag">Nuxt.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Nov 2024 — Dic 2025</span>
-            <h3>Fullstack Developer</h3>
-            <p class="timeline-org">InnClod S.A.S · Contractor · Remoto</p>
-            <p>Desarrollo, mantenimiento y soporte de múltiples proyectos activos para distintos clientes. Diseño y consumo de APIs REST, optimización de consultas MySQL y gestión continua de requerimientos técnicos.</p>
-            <div class="tag-list">
-              <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">MySQL</span>
-              <span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">Vue</span><span class="tag">Linux</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Nov 2024 — Abr 2025</span>
-            <h3>Fullstack Developer</h3>
-            <p class="timeline-org">Webtronick · Contractor · Remoto, Estados Unidos</p>
-            <p>Desarrollo de una plataforma de gestión para una cadena de barberías en EE.UU., incluyendo módulos de turnos, pagos y nómina. APIs REST y frontend en React, trabajo en equipo remoto bajo metodología Scrum.</p>
-            <div class="tag-list">
-              <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">React Native</span>
-              <span class="tag">Laravel</span><span class="tag">PostgreSQL</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Dic 2021 — Nov 2024</span>
-            <h3>Fullstack Developer</h3>
-            <p class="timeline-org">Bersoft S.A.S · Bogotá, Colombia</p>
-            <p>Desarrollo y mantenimiento de plataformas para instituciones de educación superior. Implementación de módulos académicos y administrativos, control de roles y permisos, optimización de consultas MySQL y despliegue en entornos Linux.</p>
-            <div class="tag-list">
-              <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Vue</span>
-              <span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Linux</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item timeline-item-edu reveal">
-          <div class="timeline-dot timeline-dot-edu"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Sep 2021 — Dic 2026 (en curso)</span>
-            <h3>Ingeniería de Sistemas</h3>
-            <p class="timeline-org">Institución Universitaria de Colombia</p>
-          </div>
-        </div>
-
+  <section class="container section" id="sobre-mi">
+    <div class="split">
+      <h2>Sobre mí</h2>
+      <div class="about">
+        <p>Vivo en Bogotá y desde 2021 diseño, construyo y mantengo plataformas web y móviles. He trabajado para instituciones de educación superior, para una cadena de barberías en Estados Unidos y con clientes en buena parte de Latinoamérica.</p>
+        <p>Mi terreno es el backend: la parte que decide si un sistema aguanta o se cae. Pero no me quedo ahí. Cuando el proyecto lo pide, llevo también la interfaz, la app móvil y el servidor donde corre, en equipo con Scrum o por mi cuenta.</p>
+        <p>En mi tiempo construyo productos propios. Es donde tomo todas las decisiones, desde el nombre hasta la base de datos, y donde más pruebo lo que después llevo al trabajo.</p>
       </div>
+    </div>
+    <div class="strengths">
+      <div><h3>Arquitectura backend</h3><p>APIs REST, modelos de datos, roles y permisos pensados para durar y para que otro equipo los entienda.</p></div>
+      <div><h3>Rendimiento</h3><p>Índices y consultas que traen solo lo necesario, paginación, caché y trabajo pesado en segundo plano.</p></div>
+      <div><h3>Producto completo</h3><p>De la interfaz en React o Flutter al despliegue en Linux y el soporte después del lanzamiento.</p></div>
+      <div><h3>IA aplicada</h3><p>Integración de modelos de lenguaje en productos reales, con memoria, herramientas y límites claros.</p></div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="container">
-      <p class="section-kicker reveal">03 · Tecnologías</p>
-      <h2 class="section-title reveal">Stack &amp; herramientas</h2>
-
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <h3>Main Stack</h3>
-          <div class="tag-list">
-            <span class="tag tag-accent">PHP</span><span class="tag tag-accent">Laravel</span>
-            <span class="tag tag-accent">Node.js</span><span class="tag tag-accent">React</span>
-            <span class="tag tag-accent">TypeScript</span><span class="tag tag-accent">Flutter</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Frontend</h3>
-          <div class="tag-list">
-            <span class="tag">HTML5</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-            <span class="tag">React</span><span class="tag">Vue</span><span class="tag">Next.js</span>
-            <span class="tag">Nuxt.js</span><span class="tag">Tailwind</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Backend</h3>
-          <div class="tag-list">
-            <span class="tag">Laravel</span><span class="tag">Express</span>
-            <span class="tag">NestJS</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Bases de datos</h3>
-          <div class="tag-list">
-            <span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
-            <span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">SQL Server</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>DevOps &amp; herramientas</h3>
-          <div class="tag-list">
-            <span class="tag">Docker</span><span class="tag">Git</span>
-            <span class="tag">Linux (Ubuntu)</span><span class="tag">AWS</span><span class="tag">Firebase</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Inteligencia Artificial</h3>
-          <div class="tag-list">
-            <span class="tag">OpenAI API</span><span class="tag">Anthropic</span><span class="tag">Claude Code</span>
-            <span class="tag">Integración de LLMs</span><span class="tag">Prompt Engineering</span>
-          </div>
-        </div>
+  <section class="container section split" id="experiencia">
+    <div>
+      <h2>Experiencia</h2>
+      <p class="lead">Más de cuatro años entre equipos de producto, contratos remotos y clientes directos.</p>
+    </div>
+    <div>
+      <!-- Barras: --i mes de inicio y --f mes final, contados desde dic 2021.
+           El mes actual (--hoy) lo calcula js/main.js; el valor de css/style.css es el respaldo. -->
+      <div class="lanes" role="img" aria-label="Bersoft, de diciembre de 2021 a noviembre de 2024. Después, tres trabajos a la vez desde noviembre de 2024: independiente hasta febrero de 2026, InnClod hasta diciembre de 2025 y Webtronick hasta abril de 2025. Innovasoft, desde febrero de 2026 hasta hoy.">
+        <div class="lane"><span>Bersoft</span><i><b style="--i:0;--f:35"></b></i></div>
+        <div class="lane"><span>Independiente</span><i><b class="multi" style="--i:35;--f:50"></b></i></div>
+        <div class="lane"><span>InnClod</span><i><b class="multi" style="--i:35;--f:48"></b></i></div>
+        <div class="lane"><span>Webtronick</span><i><b class="multi" style="--i:35;--f:40"></b></i></div>
+        <div class="lane"><span>Innovasoft</span><i><b style="--i:50;--f:var(--hoy)"></b></i></div>
+        <div class="lane years"><span></span><i id="years"><em style="--i:1">2022</em><em style="--i:13">2023</em><em style="--i:25">2024</em><em style="--i:37">2025</em><em style="--i:49">2026</em></i></div>
+        <p class="legend"><span class="multi">En simultáneo</span><span>Un solo trabajo</span></p>
       </div>
+
+      <ol class="timeline">
+        <li class="current">
+          <p class="date">Feb 2026 — hoy</p>
+          <h3>Desarrollador Backend</h3>
+          <p class="org">Innovasoft Colombia · Bogotá</p>
+          <p class="desc">Diseño APIs y lógica de negocio con Laravel y NestJS, y mantengo servicios en producción dentro del equipo de ingeniería. Parte del trabajo es rendimiento: consultas y endpoints que respondan más rápido.</p>
+          <p class="stack">Laravel, NestJS, PHP, React</p>
+        </li>
+        <li>
+          <p class="date">Nov 2024 — Feb 2026</p>
+          <h3>Tres trabajos remotos en simultáneo</h3>
+          <p class="org">Empezaron el mismo mes y terminaron en momentos distintos.</p>
+          <ol class="parallel">
+            <li>
+              <p class="date">Nov 2024 — Feb 2026</p>
+              <h4>Desarrollador Fullstack independiente</h4>
+              <p class="org">Remoto · Latinoamérica y el Caribe</p>
+              <p class="desc">Construí aplicaciones web y móviles desde cero y llevé el ciclo completo: análisis, desarrollo, despliegue y soporte. Trabajé en contacto directo con clientes de Ecuador, Perú, Puerto Rico, República Dominicana, Chile y Argentina.</p>
+              <p class="stack">Flutter, React, Next.js, Nuxt.js, Node.js, MongoDB, Redis</p>
+            </li>
+            <li>
+              <p class="date">Nov 2024 — Dic 2025</p>
+              <h4>Desarrollador Fullstack</h4>
+              <p class="org">InnClod S.A.S · Remoto</p>
+              <p class="desc">Desarrollé y di soporte a varios proyectos activos a la vez, para distintos clientes: APIs REST, optimización de consultas MySQL y atención continua de requerimientos técnicos.</p>
+              <p class="stack">PHP, Laravel, MySQL, Vue, JavaScript, Linux</p>
+            </li>
+            <li>
+              <p class="date">Nov 2024 — Abr 2025</p>
+              <h4>Desarrollador Fullstack</h4>
+              <p class="org">Webtronick · Remoto, Estados Unidos</p>
+              <p class="desc">Participé en la plataforma de gestión de una cadena de barberías en EE.&nbsp;UU., con módulos de turnos, pagos y nómina. APIs REST y frontend en React, en un equipo remoto con Scrum.</p>
+              <p class="stack">Node.js, React, React Native, Laravel, PostgreSQL</p>
+            </li>
+          </ol>
+        </li>
+        <li>
+          <p class="date">Dic 2021 — Nov 2024</p>
+          <h3>Desarrollador Fullstack</h3>
+          <p class="org">Bersoft S.A.S · Bogotá</p>
+          <p class="desc">Tres años construyendo y manteniendo plataformas para instituciones de educación superior: módulos académicos y administrativos, roles y permisos, optimización de consultas y despliegue en Linux.</p>
+          <p class="stack">PHP, MySQL, Vue, JavaScript, Linux</p>
+        </li>
+        <li>
+          <p class="date">En curso</p>
+          <h3>Ingeniería de Software</h3>
+          <p class="org">Uniminuto</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="section section-alt" id="projects">
+  <section class="band" id="proyectos">
     <div class="container">
-      <p class="section-kicker reveal">04 · Proyectos</p>
-      <h2 class="section-title reveal">Trabajo destacado</h2>
-
-      <div class="projects-grid">
-
-        <article class="project-card reveal">
-          <div class="project-card-head">
-            <span class="project-year">2024</span>
-            <a href="https://play.google.com/store/apps/details?id=com.luisjdev.libros" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver en Google Play">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
-          </div>
-          <h3>Libros en Español</h3>
-          <p>Aplicación para descargar libros en español con un catálogo que crece automáticamente cada día. Actualmente supera los +58k libros de +17k autores distintos.</p>
-          <div class="tag-list">
-            <span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">MySQL</span>
-          </div>
+      <h2>Proyectos propios</h2>
+      <div class="projects">
+        <article>
+          <img class="tile tile-sundry" src="assets/img/sundry.svg" alt="" width="96" height="96">
+          <h3>Sundry Apps</h3>
+          <p>Mi estudio de aplicaciones para Android. Publica en Google Play apps de lectura, juegos y herramientas, en un catálogo que sigue creciendo.</p>
+          <p class="stack">Diseño, desarrollo, publicación y mantenimiento</p>
+          <a href="https://sundry-apps.com/">Visitar sundry-apps.com →</a>
         </article>
-
-        <article class="project-card reveal">
-          <div class="project-card-head">
-            <span class="project-year">2024</span>
-            <a href="https://play.google.com/store/apps/details?id=com.luisjdev.pretty_qr" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver en Google Play">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
-          </div>
-          <h3>PrettyQR</h3>
-          <p>Generador de códigos QR personalizados desarrollado con Flutter y Node.js: formas, colores, degradados y un ícono personalizado en el centro del código.</p>
-          <div class="tag-list">
-            <span class="tag">Flutter</span><span class="tag">Node.js</span>
-          </div>
+        <article>
+          <img class="tile tile-cerebro" src="assets/img/cerebro.svg" alt="" width="96" height="96">
+          <h3>Cerebro</h3>
+          <p>Memoria persistente, documentos y flujos de trabajo para agentes de IA. Funciona con distintos modelos, se aloja en servidor propio y es de código abierto.</p>
+          <p class="stack">Python, PostgreSQL con pgvector, Redis, React, Docker, MCP</p>
+          <a href="https://github.com/luisjdev0/cerebro">Ver en GitHub →</a>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="section contact-section" id="contact">
-    <div class="container">
-      <p class="section-kicker reveal">05 · Contacto</p>
-      <h2 class="section-title reveal">Hablemos de tu próximo proyecto</h2>
-      <p class="contact-lede reveal">
-        Disponible para trabajo remoto como contractor. Escríbeme y te respondo en menos de 24 horas.
-      </p>
-
-      <div class="contact-grid reveal">
-        <a class="contact-card" href="mailto:contacto@luisjdev.com">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
-          </div>
-          <div>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">contacto@luisjdev.com</span>
-          </div>
-        </a>
-
-        <a class="contact-card" href="https://www.linkedin.com/in/jose-luis-ortiz-sanchez-33a4a8215/" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-          </div>
-          <div>
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value">jose-luis-ortiz-sanchez</span>
-          </div>
-        </a>
-
-        <a class="contact-card" href="https://github.com/luisjdev0" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.83-1.34-3.83-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.13 1.17a10.8 10.8 0 0 1 5.7 0c2.17-1.48 3.13-1.17 3.13-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.06.77 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A11.26 11.26 0 0 0 23.25 11.75C23.25 5.48 18.27.5 12 .5z"/></svg>
-          </div>
-          <div>
-            <span class="contact-label">GitHub</span>
-            <span class="contact-value">@luisjdev0</span>
-          </div>
-        </a>
-      </div>
-
-      <p class="contact-location reveal">📍 Bogotá D.C, Colombia</p>
-    </div>
+  <section class="container section split" id="tecnologias">
+    <h2>Tecnologías</h2>
+    <dl class="tech">
+      <div><dt>Backend</dt><dd>PHP, Laravel, Node.js, NestJS, Express, Python</dd></div>
+      <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Vue, Nuxt.js, Tailwind</dd></div>
+      <div><dt>Móvil</dt><dd>Flutter, React Native</dd></div>
+      <div><dt>Datos</dt><dd>MySQL, PostgreSQL, SQL Server, MongoDB, Redis</dd></div>
+      <div><dt>Infraestructura</dt><dd>Docker, Linux, AWS, Firebase, Git</dd></div>
+      <div><dt>IA</dt><dd>API de OpenAI y Anthropic, Claude Code, integración de LLM</dd></div>
+    </dl>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p>&copy; <span id="year"></span> Jose Luis Ortiz Sánchez. Todos los derechos reservados.</p>
-    <a href="#top" class="back-to-top">Volver arriba ↑</a>
+<footer class="container site-footer" id="contacto">
+  <div>
+    <h2>Hablemos de tu próximo proyecto</h2>
+    <p>Cuéntame qué quieres construir o qué necesitas que funcione mejor.</p>
+    <a class="btn btn-solid" href="mailto:contacto@luisjdev.com">contacto@luisjdev.com</a>
   </div>
+  <nav aria-label="Perfiles">
+    <a href="https://github.com/luisjdev0">GitHub</a>
+    <a href="https://www.linkedin.com/in/jose-luis-ortiz-sanchez-33a4a8215/">LinkedIn</a>
+  </nav>
 </footer>
 
-<script src="js/main.js"></script>
 </body>
 </html>
