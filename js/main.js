@@ -1,76 +1,43 @@
 (() => {
   'use strict';
 
-  // ---- Footer year ----
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const root = document.documentElement;
 
-  // ---- Header scroll state ----
-  const header = document.getElementById('site-header');
-  const onScroll = () => {
-    if (window.scrollY > 8) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // ---- Selector de tema: claro, sistema u oscuro ----
+  const group = document.querySelector('.themes');
+  const buttons = group.querySelectorAll('[data-set-theme]');
 
-  // ---- Mobile nav toggle ----
-  const navToggle = document.getElementById('nav-toggle');
-  const nav = document.getElementById('main-nav');
+  // Si el visitante fija un tema, la barra del navegador lo sigue también
+  const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+  const [light, dark] = metas.map((m) => m.content);
 
-  const closeNav = () => {
-    nav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Abrir menú');
+  const paint = (theme) => {
+    root.dataset.theme = theme;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme)));
+    metas[0].content = theme === 'oscuro' ? dark : light;
+    metas[1].content = theme === 'claro' ? light : dark;
   };
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-  });
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    paint(b.dataset.setTheme);
+    try { localStorage.setItem('tema', b.dataset.setTheme); } catch { /* sin almacenamiento */ }
+  }));
 
-  nav.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', closeNav);
-  });
+  paint(root.dataset.theme);
+  group.hidden = false;
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeNav();
-  });
-
-  // ---- Scroll-spy: highlight active nav link ----
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const spyObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-  );
-  sections.forEach((section) => spyObserver.observe(section));
-
-  // ---- Reveal-on-scroll animations ----
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-  );
-  revealEls.forEach((el, i) => {
-    el.style.transitionDelay = `${Math.min(i % 5, 4) * 60}ms`;
-    revealObserver.observe(el);
-  });
+  // ---- Barras de experiencia: extiende el eje hasta el mes actual ----
+  const now = new Date();
+  const months = (now.getFullYear() - 2021) * 12 + now.getMonth() - 11;
+  if (months > 50) {
+    root.style.setProperty('--hoy', months);
+    const years = document.getElementById('years');
+    // Un año nuevo se rotula cuando ya tiene espacio en el eje
+    for (let y = 2027, i = 61; i + 4 <= months; y += 1, i += 12) {
+      const label = document.createElement('em');
+      label.textContent = y;
+      label.style.setProperty('--i', i);
+      years.append(label);
+    }
+  }
 })();
