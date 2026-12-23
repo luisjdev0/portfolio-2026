@@ -39,7 +39,7 @@ Sitio 100% estático, sin frameworks ni build step:
 
 ## Tema
 
-Por defecto sigue el del sistema. El selector guarda la elección (`claro`, `sistema` u `oscuro`) en `localStorage`. Los colores son variables al inicio de `css/style.css`. Al cambiar el CSS o el JS, sube el número de `?v=` en `index.html` para evitar copias en caché.
+Por defecto sigue el del sistema. El selector guarda la elección (`claro`, `sistema` u `oscuro`) en `localStorage`. Los colores son variables al inicio de `css/style.css`. Al cambiar el CSS, el JS, el CV o el favicon, sube el número de `?v=` en `index.html` para evitar copias en caché.
 
 ## Desarrollo local
 
