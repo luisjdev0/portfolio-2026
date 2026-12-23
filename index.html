@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1627" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://portfolio.luisjdev.com/">
+<link rel="alternate" hreflang="es" href="https://portfolio.luisjdev.com/?lang=es">
+<link rel="alternate" hreflang="en" href="https://portfolio.luisjdev.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://portfolio.luisjdev.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
@@ -15,19 +18,33 @@
 <meta property="og:description" content="Desarrollador fullstack con foco en backend. De la idea a producción.">
 <meta property="og:url" content="https://portfolio.luisjdev.com/">
 
-<!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+<!-- Aplica tema e idioma antes de pintar, para que no parpadeen -->
 <script>
   try {
     var t = localStorage.getItem('tema');
     if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.theme = t;
   } catch (e) {}
+
+  // Idioma: ?lang= en el enlace, luego el elegido antes, luego el del dispositivo.
+  // Si no es español ni inglés, inglés.
+  (function (root) {
+    var ok = /^(es|en)$/, lang = new URLSearchParams(location.search).get('lang');
+    if (!ok.test(lang)) try { lang = localStorage.getItem('idioma'); } catch (e) {}
+    if (!ok.test(lang)) lang = /^es\b/i.test(navigator.language) ? 'es' : 'en';
+    root.lang = lang;
+    if (lang === 'en') {
+      root.classList.add('translating');
+      setTimeout(function () { root.classList.remove('translating'); }, 2000);
+    }
+  })(document.documentElement);
 </script>
 
 <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
+<script src="js/i18n.js?v=1" defer></script>
 <script src="js/main.js?v=2" defer></script>
 
 <!-- Google Analytics -->
@@ -41,20 +58,26 @@
 </head>
 <body>
 
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
 <header class="container site-header">
-  <a class="brand" href="#" aria-label="Jose Luis Ortiz, inicio">&lt;JL/&gt;</a>
-  <nav class="menu" aria-label="Principal">
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#experiencia">Experiencia</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#contacto">Contacto</a>
+  <a class="brand" href="#" aria-label="Jose Luis Ortiz, inicio" data-i18n-label="brand">&lt;JL/&gt;</a>
+  <nav class="menu" aria-label="Principal" data-i18n-label="nav.label">
+    <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+    <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </nav>
-  <div class="themes" role="group" aria-label="Tema" hidden>
-    <button type="button" data-set-theme="claro" aria-pressed="false" aria-label="Tema claro" title="Tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <button type="button" data-set-theme="sistema" aria-pressed="true" aria-label="Tema del sistema" title="Tema del sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
-    <button type="button" data-set-theme="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Tema oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <div class="controls">
+  <div class="switch langs" role="group" aria-label="Idioma" data-i18n-label="lang.label" hidden>
+    <button type="button" data-set-lang="es" lang="es" aria-pressed="true" aria-label="Español" title="Español">ES</button>
+    <button type="button" data-set-lang="en" lang="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+  </div>
+  <div class="switch themes" role="group" aria-label="Tema" data-i18n-label="theme.label" hidden>
+    <button type="button" data-set-theme="claro" aria-pressed="false" aria-label="Tema claro" title="Tema claro" data-i18n-label="theme.light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" data-set-theme="sistema" aria-pressed="true" aria-label="Tema del sistema" title="Tema del sistema" data-i18n-label="theme.system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    <button type="button" data-set-theme="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Tema oscuro" data-i18n-label="theme.dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
   </div>
 </header>
 
@@ -62,111 +85,111 @@
 
   <section class="container hero">
     <div class="hero-text">
-      <h1>De la idea<br><span>a producción.</span></h1>
-      <p>Soy Jose Luis Ortiz, desarrollador fullstack con foco en backend. Diseño la arquitectura, construyo el producto y respondo por él cuando ya hay gente usándolo.</p>
+      <h1 data-i18n="hero.title">De la idea<br><span>a producción.</span></h1>
+      <p data-i18n="hero.intro">Soy Jose Luis Ortiz, desarrollador fullstack con foco en backend. Diseño la arquitectura, construyo el producto y respondo por él cuando ya hay gente usándolo.</p>
       <div class="actions">
-        <a class="btn btn-solid" href="#experiencia">Ver experiencia</a>
-        <a class="btn" href="assets/Jose_Luis_Ortiz_CV.pdf?v=2" download="Jose_Luis_Ortiz_CV.pdf" target="_blank" rel="noopener">Descargar CV</a>
+        <a class="btn btn-solid" href="#experiencia" data-i18n="hero.experience">Ver experiencia</a>
+        <a class="btn" id="cv" href="assets/Jose_Luis_Ortiz_CV.pdf?v=2" download="Jose_Luis_Ortiz_CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Descargar CV</a>
       </div>
     </div>
     <div class="now">
-      <h2>Ahora mismo</h2>
+      <h2 data-i18n="now.title">Ahora mismo</h2>
       <div class="now-item">
         <span class="tile tile-code" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        <p><strong>Backend en Innovasoft</strong>Laravel y NestJS</p>
+        <p data-i18n="now.job"><strong>Backend en Innovasoft</strong>Laravel y NestJS</p>
       </div>
       <div class="now-item">
         <img class="tile tile-sundry" src="assets/img/sundry.svg" alt="" width="44" height="44">
-        <p><strong>Sundry Apps</strong>Mi estudio de apps Android</p>
+        <p data-i18n="now.sundry"><strong>Sundry Apps</strong>Mi estudio de apps Android</p>
       </div>
       <div class="now-item">
         <img class="tile tile-cerebro" src="assets/img/cerebro.svg" alt="" width="44" height="44">
-        <p><strong>Cerebro</strong>Memoria para IA</p>
+        <p data-i18n="now.cerebro"><strong>Cerebro</strong>Memoria para IA</p>
       </div>
     </div>
   </section>
 
   <section class="container section" id="sobre-mi">
     <div class="split">
-      <h2>Sobre mí</h2>
+      <h2 data-i18n="about.title">Sobre mí</h2>
       <div class="about">
-        <p>Vivo en Bogotá y desde 2021 diseño, construyo y mantengo plataformas web y móviles. He trabajado para instituciones de educación superior, para una cadena de barberías en Estados Unidos y con clientes en buena parte de Latinoamérica.</p>
-        <p>Mi terreno es el backend: la parte que decide si un sistema aguanta o se cae. Pero no me quedo ahí. Cuando el proyecto lo pide, llevo también la interfaz, la app móvil y el servidor donde corre, en equipo con Scrum o por mi cuenta.</p>
-        <p>En mi tiempo construyo productos propios. Es donde tomo todas las decisiones, desde el nombre hasta la base de datos, y donde más pruebo lo que después llevo al trabajo.</p>
+        <p data-i18n="about.1">Vivo en Bogotá y desde 2021 diseño, construyo y mantengo plataformas web y móviles. He trabajado para instituciones de educación superior, para una cadena de barberías en Estados Unidos y con clientes en buena parte de Latinoamérica.</p>
+        <p data-i18n="about.2">Mi terreno es el backend: la parte que decide si un sistema aguanta o se cae. Pero no me quedo ahí. Cuando el proyecto lo pide, llevo también la interfaz, la app móvil y el servidor donde corre, en equipo con Scrum o por mi cuenta.</p>
+        <p data-i18n="about.3">En mi tiempo construyo productos propios. Es donde tomo todas las decisiones, desde el nombre hasta la base de datos, y donde más pruebo lo que después llevo al trabajo.</p>
       </div>
     </div>
     <div class="strengths">
-      <div><h3>Arquitectura backend</h3><p>APIs REST, modelos de datos, roles y permisos pensados para durar y para que otro equipo los entienda.</p></div>
-      <div><h3>Rendimiento</h3><p>Índices y consultas que traen solo lo necesario, paginación, caché y trabajo pesado en segundo plano.</p></div>
-      <div><h3>Producto completo</h3><p>De la interfaz en React o Flutter al despliegue en Linux y el soporte después del lanzamiento.</p></div>
-      <div><h3>IA aplicada</h3><p>Integración de modelos de lenguaje en productos reales, con memoria, herramientas y límites claros.</p></div>
+      <div><h3 data-i18n="str.arch">Arquitectura backend</h3><p data-i18n="str.arch.d">APIs REST, modelos de datos, roles y permisos pensados para durar y para que otro equipo los entienda.</p></div>
+      <div><h3 data-i18n="str.perf">Rendimiento</h3><p data-i18n="str.perf.d">Índices y consultas que traen solo lo necesario, paginación, caché y trabajo pesado en segundo plano.</p></div>
+      <div><h3 data-i18n="str.full">Producto completo</h3><p data-i18n="str.full.d">De la interfaz en React o Flutter al despliegue en Linux y el soporte después del lanzamiento.</p></div>
+      <div><h3 data-i18n="str.ai">IA aplicada</h3><p data-i18n="str.ai.d">Integración de modelos de lenguaje en productos reales, con memoria, herramientas y límites claros.</p></div>
     </div>
   </section>
 
   <section class="container section split" id="experiencia">
     <div>
-      <h2>Experiencia</h2>
-      <p class="lead">Más de cuatro años entre equipos de producto, contratos remotos y clientes directos.</p>
+      <h2 data-i18n="exp.title">Experiencia</h2>
+      <p class="lead" data-i18n="exp.lead">Más de cuatro años entre equipos de producto, contratos remotos y clientes directos.</p>
     </div>
     <div>
       <!-- Barras: --i mes de inicio y --f mes final, contados desde dic 2021.
            El mes actual (--hoy) lo calcula js/main.js; el valor de css/style.css es el respaldo. -->
-      <div class="lanes" role="img" aria-label="Bersoft, de diciembre de 2021 a noviembre de 2024. Después, tres trabajos a la vez desde noviembre de 2024: independiente hasta febrero de 2026, InnClod hasta diciembre de 2025 y Webtronick hasta abril de 2025. Innovasoft, desde febrero de 2026 hasta hoy.">
+      <div class="lanes" role="img" aria-label="Bersoft, de diciembre de 2021 a noviembre de 2024. Después, tres trabajos a la vez desde noviembre de 2024: independiente hasta febrero de 2026, InnClod hasta diciembre de 2025 y Webtronick hasta abril de 2025. Innovasoft, desde febrero de 2026 hasta hoy." data-i18n-label="exp.chart">
         <div class="lane"><span>Bersoft</span><i><b style="--i:0;--f:35"></b></i></div>
-        <div class="lane"><span>Independiente</span><i><b class="multi" style="--i:35;--f:50"></b></i></div>
+        <div class="lane"><span data-i18n="exp.solo">Independiente</span><i><b class="multi" style="--i:35;--f:50"></b></i></div>
         <div class="lane"><span>InnClod</span><i><b class="multi" style="--i:35;--f:48"></b></i></div>
         <div class="lane"><span>Webtronick</span><i><b class="multi" style="--i:35;--f:40"></b></i></div>
         <div class="lane"><span>Innovasoft</span><i><b style="--i:50;--f:var(--hoy)"></b></i></div>
         <div class="lane years"><span></span><i id="years"><em style="--i:1">2022</em><em style="--i:13">2023</em><em style="--i:25">2024</em><em style="--i:37">2025</em><em style="--i:49">2026</em></i></div>
-        <p class="legend"><span class="multi">En simultáneo</span><span>Un solo trabajo</span></p>
+        <p class="legend"><span class="multi" data-i18n="exp.multi">En simultáneo</span><span data-i18n="exp.one">Un solo trabajo</span></p>
       </div>
 
       <ol class="timeline">
         <li class="current">
-          <p class="date">Feb 2026 — hoy</p>
-          <h3>Desarrollador Backend</h3>
+          <p class="date" data-i18n="d.now">Feb 2026 — hoy</p>
+          <h3 data-i18n="job.backend">Desarrollador Backend</h3>
           <p class="org">Innovasoft Colombia · Bogotá</p>
-          <p class="desc">Diseño APIs y lógica de negocio con Laravel y NestJS, y mantengo servicios en producción dentro del equipo de ingeniería. Parte del trabajo es rendimiento: consultas y endpoints que respondan más rápido.</p>
+          <p class="desc" data-i18n="job.innova.d">Diseño APIs y lógica de negocio con Laravel y NestJS, y mantengo servicios en producción dentro del equipo de ingeniería. Parte del trabajo es rendimiento: consultas y endpoints que respondan más rápido.</p>
           <p class="stack">Laravel, NestJS, PHP, React</p>
         </li>
         <li>
           <p class="date">Nov 2024 — Feb 2026</p>
-          <h3>Tres trabajos remotos en simultáneo</h3>
-          <p class="org">Empezaron el mismo mes y terminaron en momentos distintos.</p>
+          <h3 data-i18n="par.title">Tres trabajos remotos en simultáneo</h3>
+          <p class="org" data-i18n="par.d">Empezaron el mismo mes y terminaron en momentos distintos.</p>
           <ol class="parallel">
             <li>
               <p class="date">Nov 2024 — Feb 2026</p>
-              <h4>Desarrollador Fullstack independiente</h4>
-              <p class="org">Remoto · Latinoamérica y el Caribe</p>
-              <p class="desc">Construí aplicaciones web y móviles desde cero y llevé el ciclo completo: análisis, desarrollo, despliegue y soporte. Trabajé en contacto directo con clientes de Ecuador, Perú, Puerto Rico, República Dominicana, Chile y Argentina.</p>
+              <h4 data-i18n="job.solo">Desarrollador Fullstack independiente</h4>
+              <p class="org" data-i18n="job.solo.org">Remoto · Latinoamérica y el Caribe</p>
+              <p class="desc" data-i18n="job.solo.d">Construí aplicaciones web y móviles desde cero y llevé el ciclo completo: análisis, desarrollo, despliegue y soporte. Trabajé en contacto directo con clientes de Ecuador, Perú, Puerto Rico, República Dominicana, Chile y Argentina.</p>
               <p class="stack">Flutter, React, Next.js, Nuxt.js, Node.js, MongoDB, Redis</p>
             </li>
             <li>
-              <p class="date">Nov 2024 — Dic 2025</p>
-              <h4>Desarrollador Fullstack</h4>
-              <p class="org">InnClod S.A.S · Remoto</p>
-              <p class="desc">Desarrollé y di soporte a varios proyectos activos a la vez, para distintos clientes: APIs REST, optimización de consultas MySQL y atención continua de requerimientos técnicos.</p>
+              <p class="date" data-i18n="d.innclod">Nov 2024 — Dic 2025</p>
+              <h4 data-i18n="job.fullstack">Desarrollador Fullstack</h4>
+              <p class="org" data-i18n="job.innclod.org">InnClod S.A.S · Remoto</p>
+              <p class="desc" data-i18n="job.innclod.d">Desarrollé y di soporte a varios proyectos activos a la vez, para distintos clientes: APIs REST, optimización de consultas MySQL y atención continua de requerimientos técnicos.</p>
               <p class="stack">PHP, Laravel, MySQL, Vue, JavaScript, Linux</p>
             </li>
             <li>
-              <p class="date">Nov 2024 — Abr 2025</p>
-              <h4>Desarrollador Fullstack</h4>
-              <p class="org">Webtronick · Remoto, Estados Unidos</p>
-              <p class="desc">Participé en la plataforma de gestión de una cadena de barberías en EE.&nbsp;UU., con módulos de turnos, pagos y nómina. APIs REST y frontend en React, en un equipo remoto con Scrum.</p>
+              <p class="date" data-i18n="d.webtronick">Nov 2024 — Abr 2025</p>
+              <h4 data-i18n="job.fullstack">Desarrollador Fullstack</h4>
+              <p class="org" data-i18n="job.web.org">Webtronick · Remoto, Estados Unidos</p>
+              <p class="desc" data-i18n="job.web.d">Participé en la plataforma de gestión de una cadena de barberías en EE.&nbsp;UU., con módulos de turnos, pagos y nómina. APIs REST y frontend en React, en un equipo remoto con Scrum.</p>
               <p class="stack">Node.js, React, React Native, Laravel, PostgreSQL</p>
             </li>
           </ol>
         </li>
         <li>
-          <p class="date">Dic 2021 — Nov 2024</p>
-          <h3>Desarrollador Fullstack</h3>
+          <p class="date" data-i18n="d.bersoft">Dic 2021 — Nov 2024</p>
+          <h3 data-i18n="job.fullstack">Desarrollador Fullstack</h3>
           <p class="org">Bersoft S.A.S · Bogotá</p>
-          <p class="desc">Tres años construyendo y manteniendo plataformas para instituciones de educación superior: módulos académicos y administrativos, roles y permisos, optimización de consultas y despliegue en Linux.</p>
+          <p class="desc" data-i18n="job.ber.d">Tres años construyendo y manteniendo plataformas para instituciones de educación superior: módulos académicos y administrativos, roles y permisos, optimización de consultas y despliegue en Linux.</p>
           <p class="stack">PHP, MySQL, Vue, JavaScript, Linux</p>
         </li>
         <li>
-          <p class="date">En curso</p>
-          <h3>Ingeniería de Software</h3>
+          <p class="date" data-i18n="d.edu">En curso</p>
+          <h3 data-i18n="edu">Ingeniería de Software</h3>
           <p class="org">Uniminuto</p>
         </li>
       </ol>
@@ -175,46 +198,46 @@
 
   <section class="band" id="proyectos">
     <div class="container">
-      <h2>Proyectos propios</h2>
+      <h2 data-i18n="proj.title">Proyectos propios</h2>
       <div class="projects">
         <article>
           <img class="tile tile-sundry" src="assets/img/sundry.svg" alt="" width="96" height="96">
           <h3>Sundry Apps</h3>
-          <p>Mi estudio de aplicaciones para Android. Publica en Google Play apps de lectura, juegos y herramientas, en un catálogo que sigue creciendo.</p>
-          <p class="stack">Diseño, desarrollo, publicación y mantenimiento</p>
-          <a href="https://sundry-apps.com/" target="_blank" rel="noopener">Visitar sundry-apps.com →</a>
+          <p data-i18n="proj.sundry.d">Mi estudio de aplicaciones para Android. Publica en Google Play apps de lectura, juegos y herramientas, en un catálogo que sigue creciendo.</p>
+          <p class="stack" data-i18n="proj.sundry.s">Diseño, desarrollo, publicación y mantenimiento</p>
+          <a href="https://sundry-apps.com/" target="_blank" rel="noopener" data-i18n="proj.sundry.a">Visitar sundry-apps.com →</a>
         </article>
         <article>
           <img class="tile tile-cerebro" src="assets/img/cerebro.svg" alt="" width="96" height="96">
           <h3>Cerebro</h3>
-          <p>Memoria persistente, documentos y flujos de trabajo para agentes de IA. Funciona con distintos modelos, se aloja en servidor propio y es de código abierto.</p>
-          <p class="stack">Python, PostgreSQL con pgvector, Redis, React, Docker, MCP</p>
-          <a href="https://github.com/luisjdev0/cerebro" target="_blank" rel="noopener">Ver en GitHub →</a>
+          <p data-i18n="proj.cerebro.d">Memoria persistente, documentos y flujos de trabajo para agentes de IA. Funciona con distintos modelos, se aloja en servidor propio y es de código abierto.</p>
+          <p class="stack" data-i18n="proj.cerebro.s">Python, PostgreSQL con pgvector, Redis, React, Docker, MCP</p>
+          <a href="https://github.com/luisjdev0/cerebro" target="_blank" rel="noopener" data-i18n="proj.cerebro.a">Ver en GitHub →</a>
         </article>
       </div>
     </div>
   </section>
 
   <section class="container section split" id="tecnologias">
-    <h2>Tecnologías</h2>
+    <h2 data-i18n="tech.title">Tecnologías</h2>
     <dl class="tech">
       <div><dt>Backend</dt><dd>PHP, Laravel, Node.js, NestJS, Express, Python</dd></div>
       <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Vue, Nuxt.js, Tailwind</dd></div>
-      <div><dt>Móvil</dt><dd>Flutter, React Native</dd></div>
-      <div><dt>Datos</dt><dd>MySQL, PostgreSQL, SQL Server, MongoDB, Redis</dd></div>
-      <div><dt>Infraestructura</dt><dd>Docker, Linux, AWS, Firebase, Git</dd></div>
-      <div><dt>IA</dt><dd>API de OpenAI y Anthropic, Claude Code, integración de LLM</dd></div>
+      <div><dt data-i18n="tech.mobile">Móvil</dt><dd>Flutter, React Native</dd></div>
+      <div><dt data-i18n="tech.data">Datos</dt><dd>MySQL, PostgreSQL, SQL Server, MongoDB, Redis</dd></div>
+      <div><dt data-i18n="tech.infra">Infraestructura</dt><dd>Docker, Linux, AWS, Firebase, Git</dd></div>
+      <div><dt data-i18n="tech.ai">IA</dt><dd data-i18n="tech.ai.d">API de OpenAI y Anthropic, Claude Code, integración de LLM</dd></div>
     </dl>
   </section>
 </main>
 
 <footer class="container site-footer" id="contacto">
   <div>
-    <h2>Hablemos de tu próximo proyecto</h2>
-    <p>Cuéntame qué quieres construir o qué necesitas que funcione mejor.</p>
+    <h2 data-i18n="contact.title">Hablemos de tu próximo proyecto</h2>
+    <p data-i18n="contact.d">Cuéntame qué quieres construir o qué necesitas que funcione mejor.</p>
     <a class="btn btn-solid" href="mailto:contacto@luisjdev.com" target="_blank" rel="noopener">contacto@luisjdev.com</a>
   </div>
-  <nav aria-label="Perfiles">
+  <nav aria-label="Perfiles" data-i18n-label="contact.nav">
     <a href="https://github.com/luisjdev0" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/jose-luis-ortiz-sanchez-33a4a8215/" target="_blank" rel="noopener">LinkedIn</a>
   </nav>

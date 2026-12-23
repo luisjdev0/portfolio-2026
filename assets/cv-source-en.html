@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jose Luis Ortiz Sánchez — CV</title>
+<style>
+  @page { size: Letter; margin: 8mm 16mm; }
+
+  :root {
+    --accent: #1D4ED8;
+    --accent-2: #1D4ED8;
+    --ink: #0F172A;
+    --sub: #4B5872;
+    --line: #DCE3EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    font-size: 9.6pt;
+    line-height: 1.26;
+    background: #ffffff;
+  }
+
+  .cv { max-width: 100%; }
+
+  header.cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid var(--accent);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .name-block h1 {
+    font-size: 18.5pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .name-block .role {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 1px;
+  }
+  .contact-block {
+    text-align: right;
+    font-size: 8.3pt;
+    color: var(--sub);
+    line-height: 1.45;
+  }
+  .contact-block a { color: var(--sub); text-decoration: none; }
+
+  section { margin-bottom: 6px; }
+
+  h2.section-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .profile-text { color: var(--ink); font-size: 9.4pt; text-align: justify; }
+
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.2pt;
+  }
+  .edu-row .edu-title { font-weight: 600; }
+  .edu-row .edu-date { color: var(--sub); white-space: nowrap; margin-left: 12px; }
+  .edu-org { color: var(--sub); font-size: 8.9pt; }
+
+  .job { margin-bottom: 4px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .parallel { border-left: 2px solid var(--accent); padding-left: 10px; margin-bottom: 4px; }
+  .parallel-note { font-size: 8.9pt; font-weight: 600; color: var(--accent); margin-bottom: 3px; }
+
+  .job-title { font-weight: 700; font-size: 9.6pt; }
+  .job-date { font-size: 8.3pt; color: var(--sub); white-space: nowrap; margin-left: 12px; }
+  .job-org { font-size: 8.9pt; color: var(--accent-2); font-weight: 600; margin-bottom: 1px; }
+  ul.job-bullets { padding-left: 18px; margin-top: 2px; }
+  ul.job-bullets li { font-size: 8.9pt; margin-bottom: 0; }
+  .job-stack { font-size: 8.1pt; color: var(--sub); margin-top: 2px; }
+  .job-stack strong { color: var(--ink); font-weight: 600; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .project-item { font-size: 8.9pt; }
+  .project-item .p-title { font-weight: 700; }
+  .project-item .p-title a { color: var(--ink); text-decoration: none; }
+  .project-item .p-desc { color: var(--sub); font-size: 8.5pt; margin-top: 1px; }
+  .project-item .p-stack { font-size: 8pt; color: var(--accent-2); margin-top: 1px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 24px;
+  }
+  .skill-row { font-size: 8.9pt; margin-bottom: 2px; }
+  .skill-row .skill-label { font-weight: 700; color: var(--ink); }
+  .skill-row .skill-values { color: var(--sub); }
+
+  footer.avail {
+    margin-top: 4px;
+    font-size: 8.3pt;
+    color: var(--accent);
+    font-weight: 600;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="cv">
+
+  <header class="cv-header">
+    <div class="name-block">
+      <h1>Jose Luis Ortiz Sánchez</h1>
+      <div class="role">Fullstack Developer · Backend with Laravel and NestJS</div>
+    </div>
+    <div class="contact-block">
+      Bogotá D.C, Colombia<br>
+      +57 320 973 4130 &nbsp;·&nbsp; contacto@luisjdev.com<br>
+      portfolio.luisjdev.com &nbsp;·&nbsp; github.com/luisjdev0<br>
+      linkedin.com/in/jose-luis-ortiz-sanchez-33a4a8215
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">Profile</h2>
+    <p class="profile-text">
+      Fullstack developer with over 4 years of experience building scalable web and mobile applications for clients in
+      Colombia, the United States and other Latin American countries. Currently focused on backend development with
+      <strong>Laravel</strong> and <strong>NestJS</strong>, with a solid foundation in <strong>PHP</strong>,
+      <strong>Node.js</strong>, <strong>React</strong> and <strong>Flutter</strong>, REST API architecture, relational and
+      non-relational databases, and the integration of <strong>AI</strong> services (OpenAI, Anthropic/Claude) in production.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-row">
+      <span class="edu-title">Software Engineering degree</span>
+      <span class="edu-date">In progress</span>
+    </div>
+    <div class="edu-org">Uniminuto</div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Work experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Backend Developer</span>
+        <span class="job-date">FEB 2026 — PRESENT</span>
+      </div>
+      <div class="job-org">Innovasoft Colombia · Full-time · On-site, Bogotá</div>
+      <ul class="job-bullets">
+        <li>Backend development focused on Laravel and NestJS: API design, business logic and maintenance of production services within the engineering team.</li>
+      </ul>
+      <div class="job-stack"><strong>Stack:</strong> Laravel, NestJS, PHP, React</div>
+    </div>
+
+    <div class="parallel">
+    <p class="parallel-note">Three remote jobs at the same time, from November 2024</p>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Independent Fullstack Developer</span>
+        <span class="job-date">NOV 2024 — FEB 2026</span>
+      </div>
+      <div class="job-org">Remote · Latin America and the Caribbean</div>
+      <ul class="job-bullets">
+        <li>Built web and mobile applications from scratch, managing the full cycle: analysis, development, deployment and support.</li>
+        <li>Direct communication with clients and on-schedule delivery, with 5-star ratings.</li>
+        <li>Clients in Ecuador, Peru, Puerto Rico, the Dominican Republic, Chile and Argentina.</li>
+      </ul>
+      <div class="job-stack"><strong>Stack:</strong> Flutter, React, Next.js, Nuxt.js, Node.js, MongoDB, Redis</div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Fullstack Developer</span>
+        <span class="job-date">NOV 2024 — DEC 2025</span>
+      </div>
+      <div class="job-org">InnClod S.A.S · Remote</div>
+      <ul class="job-bullets">
+        <li>Development, maintenance and support of multiple active projects for different clients.</li>
+        <li>Design and consumption of REST APIs, MySQL query optimization and ongoing handling of technical requests.</li>
+      </ul>
+      <div class="job-stack"><strong>Stack:</strong> PHP, Laravel, MySQL, JavaScript, jQuery, Vue, Linux</div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Fullstack Developer</span>
+        <span class="job-date">NOV 2024 — APR 2025</span>
+      </div>
+      <div class="job-org">Webtronick · Remote, United States</div>
+      <ul class="job-bullets">
+        <li>Development of a management platform for a US barbershop chain: scheduling, payments and payroll.</li>
+        <li>REST APIs and React frontend, working in a remote team under Scrum.</li>
+      </ul>
+      <div class="job-stack"><strong>Stack:</strong> Node.js, React, React Native, Laravel, PostgreSQL</div>
+    </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Fullstack Developer</span>
+        <span class="job-date">DEC 2021 — NOV 2024</span>
+      </div>
+      <div class="job-org">Bersoft S.A.S · Bogotá, Colombia</div>
+      <ul class="job-bullets">
+        <li>Development and maintenance of platforms for higher education institutions.</li>
+        <li>Academic and administrative modules, role and permission control, MySQL query optimization and deployment on Linux.</li>
+      </ul>
+      <div class="job-stack"><strong>Stack:</strong> PHP, MySQL, Vue, JavaScript, HTML, CSS, Linux</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">My own projects</h2>
+    <div class="projects-grid">
+      <div class="project-item">
+        <div class="p-title"><a href="https://sundry-apps.com/">Sundry Apps</a> — sundry-apps.com</div>
+        <div class="p-desc">My Android app studio: reading apps, games and tools on Google Play.</div>
+        <div class="p-stack">Design, development, publishing and maintenance</div>
+      </div>
+      <div class="project-item">
+        <div class="p-title"><a href="https://github.com/luisjdev0/cerebro">Cerebro</a> — github.com/luisjdev0/cerebro</div>
+        <div class="p-desc">Persistent memory, documents and workflows for AI agents. Open source.</div>
+        <div class="p-stack">Python · PostgreSQL with pgvector · Redis · React · Docker · MCP</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-label">Main:</span> <span class="skill-values">PHP (Laravel), Node.js, React, TypeScript, Flutter</span></div>
+      <div class="skill-row"><span class="skill-label">Frontend:</span> <span class="skill-values">HTML, CSS, JavaScript, React, Vue, Next.js, Nuxt.js, Tailwind</span></div>
+      <div class="skill-row"><span class="skill-label">Backend:</span> <span class="skill-values">Laravel, NestJS, Express, Python</span></div>
+      <div class="skill-row"><span class="skill-label">Databases:</span> <span class="skill-values">MySQL, PostgreSQL, MongoDB, Redis, SQL Server</span></div>
+      <div class="skill-row"><span class="skill-label">Artificial Intelligence:</span> <span class="skill-values">OpenAI API, Anthropic, Claude Code, LLM integration, Prompt Engineering</span></div>
+      <div class="skill-row"><span class="skill-label">DevOps &amp; tools:</span> <span class="skill-values">Docker, Git, Linux (Ubuntu), AWS, Firebase</span></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
