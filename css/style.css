@@ -52,6 +52,9 @@
   }
 }
 
+/* Oculta el español mientras se aplica el inglés */
+.translating body { visibility: hidden; }
+
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -85,11 +88,12 @@ section[id], footer[id] { scroll-margin-top: 48px; }
 .brand:hover { text-decoration: none; }
 .menu { display: flex; gap: 24px; font-size: 15px; }
 .menu a, .site-footer nav a { min-height: 44px; display: flex; align-items: center; }
-.themes { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--panel); }
-.themes[hidden] { display: none; }
-.themes button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; display: grid; place-items: center; background: transparent; color: var(--mute); cursor: pointer; }
-.themes button:hover { color: var(--ink); }
-.themes button[aria-pressed="true"] { background: var(--bg); color: var(--accent); }
+.controls { display: flex; gap: 8px; }
+.switch { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--panel); }
+.switch[hidden] { display: none; }
+.switch button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; display: grid; place-items: center; background: transparent; color: var(--mute); font: 500 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.switch button:hover { color: var(--ink); }
+.switch button[aria-pressed="true"] { background: var(--bg); color: var(--accent); }
 
 /* Portada */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: end; gap: 56px; padding-block: 88px 112px; }
@@ -191,14 +195,17 @@ h1 span { color: var(--accent); }
   .band { margin-bottom: 96px; padding-block: 80px; }
 }
 @media (max-width: 389px) {
+  .site-header { column-gap: 12px; }
+  .switch button { width: 36px; }
   .menu { gap: 8px; font-size: 14px; }
 }
 @media (max-width: 339px) {
+  .switch button { width: 32px; }
   .menu { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 @media print {
-  .themes, .menu, .skip-link { display: none; }
+  .controls, .menu, .skip-link { display: none; }
 }
